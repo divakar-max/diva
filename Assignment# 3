@@ -1,0 +1,11 @@
+**Project Name: Pukogo – Travel & Delivery Application**
+
+Pukogo is a Python-based application developed using FastAPI. It provides REST APIs for user authentication, role-based access, delivery request management, traveller request acceptance, and distance-based pricing calculations.
+
+I integrated PostgreSQL for database management and implemented backend business logic using Python and SQLAlchemy.
+
+**Technologies Used:** Python, FastAPI, PostgreSQL, SQLAlchemy, REST APIs.
+
+GITHUB LINK:- https://github.com/divakar-max/Rider
+
+Website:- www.pukogo.com
