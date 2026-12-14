@@ -1,0 +1,45 @@
+
+import csv
+import sqlite3
+
+# 1. Connect to SQLite database
+connection = sqlite3.connect("users.db")
+cursor = connection.cursor()
+
+# 2. Create users table
+cursor.execute("""
+CREATE TABLE IF NOT EXISTS users (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    email TEXT NOT NULL
+)
+""")
+
+# 3. Read CSV file
+with open("users.csv", "r", newline="", encoding="utf-8") as file:
+
+    csv_reader = csv.DictReader(file)
+
+    for row in csv_reader:
+
+        name = row["name"]
+        email = row["email"]
+
+        # 4. Insert records into database
+        cursor.execute("""
+        INSERT INTO users (name, email)
+        VALUES (?, ?)
+        """, (name, email))
+
+# 5. Save changes
+connection.commit()
+
+# 6. Retrieve and display records
+cursor.execute("SELECT * FROM users")
+
+for user in cursor.fetchall():
+    print(user)
+
+connection.close()
+
+print("CSV data imported successfully!")
